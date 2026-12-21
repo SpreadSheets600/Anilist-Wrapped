@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AniList Wrapped: your year in anime and manga, remembered</title>
+<meta name="description" content="Enter a public AniList username and get a recap of your year: milestones, genres, favourite characters and a month-by-month timeline. No login.">
+<meta name="theme-color" content="#080908">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080908'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23d3f798' font-family='sans-serif'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#080908;--panel:#111310;--line:#252822;--ink:#f1f0e8;--dim:#a1a397;--lime:#d3f798;--rose:#ff8a8a;--gold:#f4d58d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans","Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
+nav b{font-size:16px;letter-spacing:.02em}
+nav b span{color:var(--lime);margin-right:8px}
+nav a{text-decoration:none;margin-left:22px;color:var(--dim)}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(2.8rem,8vw,6.4rem);line-height:.95;letter-spacing:-.045em;margin:56px 0 24px;max-width:11ch}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{font-size:1.25rem;color:var(--dim);max-width:38ch;margin:0 0 30px}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.field{flex:1 1 260px;display:flex;align-items:center;border:1.5px solid #3a3e35;border-radius:12px;background:var(--panel);padding:0 16px}
+.field:focus-within{border-color:var(--lime)}
+.field span{color:var(--dim);margin-right:6px}
+.field input{flex:1;background:none;border:0;color:var(--ink);font:inherit;padding:15px 0;min-width:0}
+.field input:focus{outline:0}
+.btn{background:var(--lime);color:#10150a;border:0;border-radius:12px;padding:15px 26px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid #3a3e35;font-weight:600}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.hint{font-size:14px;color:var(--dim);margin:12px 0 0}
+.shot{margin-top:64px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.shot img{display:block;width:100%;height:auto;min-height:200px}
+.cap{font-size:13.5px;color:var(--dim);margin:12px 0 0;text-align:center}
+section{padding:112px 0 0}
+h2{font-size:clamp(1.8rem,3.8vw,2.9rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 14px;max-width:18ch}
+.sub{color:var(--dim);max-width:56ch;margin:0 0 40px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.list div{padding:22px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-size:1.15rem;margin-bottom:2px}
+.list span{color:var(--dim)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.steps div{padding:28px;border-right:1px solid var(--line);background:var(--panel)}
+.steps div:last-child{border:0}
+.steps b{display:block;font-size:1.2rem;margin-bottom:6px;color:var(--lime)}
+.steps span{color:var(--dim);font-size:16px}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.honest h3{margin:0 0 6px;font-size:1.1rem}
+.honest p{margin:0 0 22px;color:var(--dim)}
+code{background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font:.86em ui-monospace,Consolas,monospace}
+.cmd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font:15px/1.7 ui-monospace,Consolas,monospace;overflow:auto}
+.cmd i{color:#7f8277;font-style:normal}
+table{width:100%;border-collapse:collapse;margin-top:26px}
+td,th{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--dim);font-weight:600}
+td:first-child{white-space:nowrap}
+.end{margin:112px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:72px 32px;text-align:center}
+.end h2{margin-inline:auto}
+.end p{margin:0 auto 26px;color:var(--dim);max-width:44ch}
+footer{padding:32px 0 52px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.list,.honest{grid-template-columns:1fr;gap:0}.honest>div{margin-bottom:6px}.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.end{padding:48px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b><span>✳</span>AniList Wrapped</b><div><a href="#get">What you get</a><a href="#how">How it works</a><a href="#notes">Data notes</a><a href="https://github.com/SpreadSheets600/Anilist-Wrapped">GitHub</a></div></nav>
+
+<header>
+  <h1>Your year in anime, <em>remembered.</em></h1>
+  <p class="lede">Type a public AniList username and revisit the stories, characters and genres that filled your year.</p>
+  <form action="https://anilist-wrapped.spreadsheets600.workers.dev" method="get" target="_blank" rel="noopener">
+    <label class="field"><span>@</span><input name="username" placeholder="Your AniList username" aria-label="Your AniList username" autocomplete="off"></label>
+    <button class="btn" type="submit">Open my archive</button>
+  </form>
+  <p class="hint">No login. It reads only what your profile makes public.</p>
+  <div class="shot"><img src="https://github.com/user-attachments/assets/b56ac047-5521-4727-bc7c-79c834d75952" alt="The AniList Wrapped home page: a wall of anime covers with a username field"></div>
+  <p class="cap">The home page of the live app.</p>
+</header>
+
+<section id="get">
+  <h2>What the recap shows.</h2>
+  <p class="sub">Everything is built from your own list and its recorded completion dates.</p>
+  <div class="list">
+    <div><b>Personal milestones</b><span>The highlights of your year in one place.</span></div>
+    <div><b>Genre breakdowns</b><span>What you actually watched and read, by genre, in charts you can explore.</span></div>
+    <div><b>Favourite characters</b><span>The faces that stayed with you.</span></div>
+    <div><b>A month-by-month timeline</b><span>See when the year was busy and when it went quiet.</span></div>
+    <div><b>A shareable recap</b><span>Send your year to a friend. Shared links keep the year you picked.</span></div>
+    <div><b>A cover wall that moves</b><span>The opening page is an animated wall of covers, built with React Bits GridMotion.</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>From a name to your archive.</h2>
+  <p class="sub">A Cloudflare Worker serves the site and a small API that talks to AniList.</p>
+  <div class="steps">
+    <div><b>Enter a name</b><span>Any public AniList username. Fresh visits open the current year, or the latest year with completed titles.</span></div>
+    <div><b>It fetches your list</b><span>The Worker asks AniList for your public data, with timeouts and cancellation, and respects rate-limit delays.</span></div>
+    <div><b>You read your year</b><span>Counters, charts and the timeline fill in, and you can share the result.</span></div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Honest about the numbers.</h2>
+  <div class="honest" style="margin-top:34px">
+    <div>
+      <h3>Dates come from your list</h3>
+      <p>The recap uses recorded completion dates. Titles without a completion month are left out of the monthly chart.</p>
+      <h3>Episode totals are current</h3>
+      <p>They reflect the present progress of completed titles, not only the episodes watched within that year.</p>
+    </div>
+    <div>
+      <h3>Fast, and kind to AniList</h3>
+      <p>Profiles stay fresh in cache for 15 minutes. Saved snapshots can stand in for up to 24 hours during an outage, and show when they were saved.</p>
+      <h3>Light on phones</h3>
+      <p>Small screens, touch devices and reduced-motion settings get static cover walls, native scrolling and final counter values. Charts and sharing stay interactive.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Run your own copy.</h2>
+  <p class="sub">You need Node.js and npm. Wrangler runs both the site and its <code>/api/archive</code> endpoint, so a plain static server is not enough.</p>
+  <div class="cmd"><i># develop</i><br>npm ci<br>npm run build<br>npx wrangler dev<br><br><i># deploy, after npx wrangler login</i><br>npm test<br>npm run build<br>npx wrangler deploy</div>
+  <table>
+    <tr><th>Path</th><th>Purpose</th></tr>
+    <tr><td><code>src/</code></td><td>React cover wall and the browser API fallback</td></tr>
+    <tr><td><code>static/</code></td><td>The website, styles and built assets</td></tr>
+    <tr><td><code>server/</code></td><td>Public AniList queries and caching</td></tr>
+    <tr><td><code>tests/</code></td><td>API reliability checks</td></tr>
+  </table>
+</section>
+
+<div class="end">
+  <h2>What did you watch this year?</h2>
+  <p>Open the archive and find out. It only needs a username.</p>
+  <a class="btn" href="https://anilist-wrapped.spreadsheets600.workers.dev">Open the archive</a> <a class="btn alt" href="https://github.com/SpreadSheets600/Anilist-Wrapped">Source</a>
+</div>
+<footer><span>AniList Wrapped by SpreadSheets600. Not affiliated with AniList.</span><span>Data from the public AniList API</span></footer>
+</div>
+</body>
+</html>
